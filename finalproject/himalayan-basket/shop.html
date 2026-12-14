@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop Groceries | Himalayan Basket</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top main-navbar">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <div class="brand-icon">
+                <i class="bi bi-basket2-fill"></i>
+            </div>
+            <div>
+                <span class="brand-name">Himalayan Basket</span>
+                <small class="brand-tagline d-block">Freshness from Nepal</small>
+            </div>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                <li class="nav-item"><a class="nav-link" href="shop.html#categories">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+            </ul>
+
+            <div class="navbar-actions d-flex align-items-center gap-3">
+                <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+                    <i class="bi bi-bag"></i>
+                    <span class="cart-count">0</span>
+                </a>
+                <a href="cart.html" class="btn btn-brand btn-sm">View Cart</a>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+
+
+<section class="shop-banner">
+    <div class="container text-center">
+        <span class="section-subtitle">Our Collection</span>
+        <h1>Shop Authentic Nepali Products</h1>
+        <p>Discover traditional groceries and everyday kitchen essentials.</p>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb justify-content-center">
+                <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                <li class="breadcrumb-item active">Shop</li>
+            </ol>
+        </nav>
+    </div>
+</section>
+
+
+
+
+<section class="section-padding">
+    <div class="container">
+
+        
+
+        <div class="shop-toolbar mb-4">
+
+            <div class="shop-search">
+                <i class="bi bi-search"></i>
+                <input type="search" id="product-search"
+                       class="form-control"
+                       placeholder="Search groceries...">
+            </div>
+
+            <select id="sort-products" class="form-select shop-sort">
+                <option value="default">Sort: Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            
+
+            <div class="col-lg-3" id="categories">
+
+                <div class="filter-sidebar">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5>Categories</h5>
+                        <i class="bi bi-funnel"></i>
+                    </div>
+
+                    <div class="category-filters">
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="all" checked>
+                            All Products
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="lentils">
+                            Lentils & Pulses
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="grains">
+                            Rice & Grains
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="spices">
+                            Spices & Herbs
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="traditional">
+                            Traditional Foods
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="oil">
+                            Cooking Oil
+                        </label>
+
+                        <label class="filter-option">
+                            <input type="radio" name="category" value="sweeteners">
+                            Sweeteners
+                        </label>
+
+                    </div>
+
+                    <hr>
+
+                    <h5>Price Range</h5>
+
+                    <label for="price-range" class="form-label">
+                        Maximum Price: Rs. <span id="price-value">600</span>
+                    </label>
+
+                    <input type="range" class="form-range"
+                           id="price-range" min="100" max="600"
+                           value="600" step="10">
+
+                    <button class="btn btn-outline-brand w-100 mt-3"
+                            id="clear-filters">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        Clear Filters
+                    </button>
+
+                </div>
+
+            </div>
+
+
+           
+
+            <div class="col-lg-9">
+
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <p class="mb-0 text-secondary" id="product-result-count">
+                        Showing products
+                    </p>
+
+                    <span class="small text-secondary">
+                        Authentic Nepali Groceries
+                    </span>
+                </div>
+
+                <div class="row g-4" id="product-container">
+                    
+                </div>
+
+                <div id="no-products" class="text-center py-5 d-none">
+                    <i class="bi bi-search fs-1 text-secondary"></i>
+                    <h4 class="mt-3">No Products Found</h4>
+                    <p class="text-secondary">
+                        Try changing your search or category filters.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+<footer class="main-footer">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <div class="col-lg-4">
+                <a href="index.html" class="footer-brand">
+                    <i class="bi bi-basket2-fill"></i>
+                    Himalayan Basket
+                </a>
+                <p class="footer-description">
+                    Authentic Nepali Products, Delivered to Your Home.
+                    Bringing traditional flavours and locally produced
+                    groceries closer to your family.
+                </p>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5>Quick Links</h5>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html">Shop</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h5>Contact</h5>
+                <ul class="footer-contact">
+                    <li><i class="bi bi-geo-alt"></i> Kathmandu, Nepal</li>
+                    <li><i class="bi bi-envelope"></i> info@himalayanbasket.com</li>
+                    <li><i class="bi bi-telephone"></i> +977 9868538614</li>
+                </ul>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> Himalayan Basket. All Rights Reserved.</p>
+            <p>Made with <i class="bi bi-heart-fill"></i> in Nepal.</p>
+        </div>
+
+    </div>
+</footer>
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
